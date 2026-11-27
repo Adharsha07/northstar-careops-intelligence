@@ -9,6 +9,7 @@ import { departments, hospitalSnapshot, operationalSources, recentTrend } from '
 import type { WorkflowResult } from './engine/result'
 import { BriefRequestError, requestBrief, type BriefRequest, type BriefResult } from './briefClient'
 import { OperatingTeamsDashboard, StatusTeamDashboard } from './components/TeamDashboards'
+import './components/MobileDashboardNav.css'
 
 type IconType = typeof Activity
 
@@ -415,6 +416,10 @@ function App() {
             <div className="top-avatar">SP</div>
           </div>
         </header>
+
+        <nav className="mobile-dashboard-nav" aria-label="Team dashboards">
+          {navigation.slice(0, 3).map(({ label, icon: Icon }) => <button key={label} type="button" className={`mobile-dashboard-nav__item ${activeNav === label ? 'active' : ''}`} aria-current={activeNav === label ? 'page' : undefined} onClick={() => navigate(label)}><Icon size={15} /><span>{label}</span></button>)}
+        </nav>
 
         <div className="page-content">
           {activeNav === 'Operating teams' ? <OperatingTeamsDashboard onAsk={askFromTeam} /> : activeNav === 'Status team' ? <StatusTeamDashboard analysis={analysis} running={running} briefStatus={briefState.status} dataMode={dataMode} savedWork={savedWork} onOpenSavedWork={openSavedWork} /> : <>
